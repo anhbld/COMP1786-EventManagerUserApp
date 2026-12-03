@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="EventManagerUserApp.MainPage"
+    Title="Available Events">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label
+                Text="Available Events"
+                FontSize="28"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Entry
+                x:Name="SearchNameEntry"
+                Placeholder="Search event by name" />
+
+            <Entry
+                x:Name="SearchDateEntry"
+                Placeholder="Search date (DD/MM/YYYY)" />
+
+            <Button
+                Text="Search"
+                Clicked="OnSearchClicked" />
+
+            <Button
+                Text="Clear Search"
+                Clicked="OnClearSearchClicked" />
+            <Button
+                x:Name="ShowFavouritesButton"
+                Text="Show Favourites"
+                Clicked="OnShowFavouritesClicked" />
+
+            <Label
+                x:Name="StatusLabel"
+                Text="Loading events..."
+                TextColor="Gray" />
+
+            <CollectionView
+                x:Name="EventsCollectionView"
+                SelectionMode="None">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame
+                            BorderColor="LightGray"
+                            CornerRadius="10"
+                            Padding="15"
+                            Margin="0,5">
+
+                            <VerticalStackLayout Spacing="6">
+
+                                <Label
+                                    Text="{Binding Date}"
+                                    FontSize="14"
+                                    TextColor="Black" />
+
+                                <Label
+                                    Text="{Binding Location}"
+                                    FontSize="14"
+                                    TextColor="Black" />
+
+                                <Label
+                                    Text="{Binding Organiser}"
+                                    FontSize="14"
+                                    TextColor="Black" />
+
+                                <Label
+                                    Text="{Binding Description}"
+                                    FontSize="13"
+                                    TextColor="Black" />
+                                <Button
+                                    Text="Toggle Favourite"
+                                    Clicked="OnFavouriteClicked" />
+
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
